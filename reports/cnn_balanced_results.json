@@ -1,0 +1,91 @@
+{
+  "run_name": "cnn_balanced",
+  "device": "mps",
+  "class_weighting": "balanced",
+  "model_parameters": 38281,
+  "config": {
+    "cnn_dir": "data/processed/cnn",
+    "windows_dir": "data/processed/full",
+    "out": "reports",
+    "epochs": 30,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "class_weighting": "balanced",
+    "weight_cap": null,
+    "patience": 5,
+    "num_workers": 2,
+    "seed": 0,
+    "limit_train": null,
+    "limit_val": null,
+    "run_name": "cnn_balanced"
+  },
+  "n_train_windows_used": 1262855,
+  "n_val_windows_used": 209740,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.6850650160689153,
+      "val_accuracy": 0.35842948412320014,
+      "val_macro_f1": 0.11587060623200637,
+      "lr": 0.001,
+      "train_seconds": 20.837844133377075,
+      "eval_seconds": 3.4446158409118652
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.421461605527883,
+      "val_accuracy": 0.39640984075522073,
+      "val_macro_f1": 0.11449924017312324,
+      "lr": 0.001,
+      "train_seconds": 16.416852951049805,
+      "eval_seconds": 1.2495291233062744
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.342549327370508,
+      "val_accuracy": 0.3440020978354153,
+      "val_macro_f1": 0.10773014305754879,
+      "lr": 0.001,
+      "train_seconds": 17.227878093719482,
+      "eval_seconds": 1.2630958557128906
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.295805519743138,
+      "val_accuracy": 0.40347096405072946,
+      "val_macro_f1": 0.11274396442958133,
+      "lr": 0.0005,
+      "train_seconds": 16.56397008895874,
+      "eval_seconds": 1.3980381488800049
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.2298888937590355,
+      "val_accuracy": 0.3915991227233718,
+      "val_macro_f1": 0.11164861751827507,
+      "lr": 0.0005,
+      "train_seconds": 16.607972145080566,
+      "eval_seconds": 1.385948896408081
+    },
+    {
+      "epoch": 6,
+      "train_loss": 2.2098696697756313,
+      "val_accuracy": 0.3911032707161247,
+      "val_macro_f1": 0.11325485408648908,
+      "lr": 0.0005,
+      "train_seconds": 17.189357042312622,
+      "eval_seconds": 0.9342460632324219
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_macro_f1": 0.11587060623200637,
+  "final_val_accuracy_per_subject": {
+    "16": 0.4421668250603114,
+    "20": 0.36495969787497884,
+    "23": 0.2704707236327986
+  },
+  "total_seconds": 114.52654910087585,
+  "checkpoint_path": "/Users/nxcho/Desktop/Robotics/semg_gesture_classification/models/cnn_balanced.pt"
+}

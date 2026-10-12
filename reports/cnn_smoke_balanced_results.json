@@ -1,0 +1,64 @@
+{
+  "run_name": "cnn_smoke_balanced",
+  "device": "mps",
+  "class_weighting": "balanced",
+  "model_parameters": 38281,
+  "config": {
+    "cnn_dir": "data/processed/cnn",
+    "windows_dir": "data/processed/full",
+    "out": "reports",
+    "epochs": 3,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "class_weighting": "balanced",
+    "weight_cap": null,
+    "patience": 5,
+    "num_workers": 2,
+    "seed": 0,
+    "limit_train": 20000,
+    "limit_val": 5000,
+    "run_name": "cnn_smoke_balanced"
+  },
+  "n_train_windows_used": 20000,
+  "n_val_windows_used": 5000,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.530233899752299,
+      "val_accuracy": 0.428,
+      "val_macro_f1": 0.09241147764988297,
+      "lr": 0.001,
+      "train_seconds": 3.319046974182129,
+      "eval_seconds": 1.5069921016693115
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.2440418218955016,
+      "val_accuracy": 0.374,
+      "val_macro_f1": 0.10189804056617774,
+      "lr": 0.001,
+      "train_seconds": 0.27442002296447754,
+      "eval_seconds": 0.020633935928344727
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.1036283603081336,
+      "val_accuracy": 0.3718,
+      "val_macro_f1": 0.11615200653959272,
+      "lr": 0.001,
+      "train_seconds": 0.27006983757019043,
+      "eval_seconds": 0.020267009735107422
+    }
+  ],
+  "best_epoch": 3,
+  "best_val_macro_f1": 0.11615200653959272,
+  "final_val_accuracy_per_subject": {
+    "16": 0.4482758620689655,
+    "20": 0.36283185840707965,
+    "23": 0.30696014277215944
+  },
+  "total_seconds": 5.435118913650513,
+  "checkpoint_path": "/Users/nxcho/Desktop/Robotics/semg_gesture_classification/models/cnn_smoke_balanced.pt"
+}

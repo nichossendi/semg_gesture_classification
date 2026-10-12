@@ -1,0 +1,119 @@
+{
+  "run_name": "cnn_pool5",
+  "device": "mps",
+  "class_weighting": "none",
+  "model_parameters": 59273,
+  "config": {
+    "cnn_dir": "data/processed/cnn",
+    "windows_dir": "data/processed/full",
+    "out": "reports",
+    "epochs": 20,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "pool_positions": 5,
+    "class_weighting": "none",
+    "weight_cap": null,
+    "patience": 8,
+    "num_workers": 2,
+    "seed": 0,
+    "limit_train": null,
+    "limit_val": null,
+    "run_name": "cnn_pool5"
+  },
+  "n_train_windows_used": 1262855,
+  "n_val_windows_used": 209740,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2880249020900103,
+      "val_accuracy": 0.6302755792886431,
+      "val_macro_f1": 0.12294468517494603,
+      "lr": 0.001,
+      "train_seconds": 21.892130136489868,
+      "eval_seconds": 3.956815719604492
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1358925493450307,
+      "val_accuracy": 0.6232049203776103,
+      "val_macro_f1": 0.11025781909070148,
+      "lr": 0.001,
+      "train_seconds": 17.24100399017334,
+      "eval_seconds": 1.4194309711456299
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0901741541932666,
+      "val_accuracy": 0.6219462191284447,
+      "val_macro_f1": 0.11578696024334811,
+      "lr": 0.001,
+      "train_seconds": 17.760317087173462,
+      "eval_seconds": 1.0811219215393066
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.0652940738957528,
+      "val_accuracy": 0.618084294841232,
+      "val_macro_f1": 0.1058649165059357,
+      "lr": 0.0005,
+      "train_seconds": 17.992444276809692,
+      "eval_seconds": 1.5343859195709229
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.0223278995220448,
+      "val_accuracy": 0.6198102412510728,
+      "val_macro_f1": 0.11593920739231632,
+      "lr": 0.0005,
+      "train_seconds": 17.864081144332886,
+      "eval_seconds": 1.4891839027404785
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.012456585953498,
+      "val_accuracy": 0.6216744540860113,
+      "val_macro_f1": 0.11040079674969117,
+      "lr": 0.0005,
+      "train_seconds": 18.783820629119873,
+      "eval_seconds": 1.5364830493927002
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.0054278957319385,
+      "val_accuracy": 0.6206875178792791,
+      "val_macro_f1": 0.1119750667882547,
+      "lr": 0.00025,
+      "train_seconds": 20.080944776535034,
+      "eval_seconds": 0.9626891613006592
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.9858789545103089,
+      "val_accuracy": 0.6201487556021741,
+      "val_macro_f1": 0.11531419273995756,
+      "lr": 0.00025,
+      "train_seconds": 18.990673780441284,
+      "eval_seconds": 1.0321080684661865
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.9807069272485582,
+      "val_accuracy": 0.6216458472394393,
+      "val_macro_f1": 0.11771443569342041,
+      "lr": 0.00025,
+      "train_seconds": 18.991278171539307,
+      "eval_seconds": 1.446244716644287
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_macro_f1": 0.12294468517494603,
+  "final_val_accuracy_per_subject": {
+    "16": 0.668967029753637,
+    "20": 0.638788681585029,
+    "23": 0.5840922976371464
+  },
+  "total_seconds": 184.06417679786682,
+  "checkpoint_path": "/Users/nxcho/Desktop/Robotics/semg_gesture_classification/models/cnn_pool5.pt"
+}
