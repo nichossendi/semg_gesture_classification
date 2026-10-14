@@ -3,11 +3,14 @@ import pytest
 
 from src.evaluation import (
     build_final_results_table,
+    class_f1_gap_table,
     collapse_confusion_matrix,
     exercise_group_for_label,
     extract_lda_validation_macro_f1,
+    find_collapsed_classes,
     get_first_present,
     score_predictions,
+    top_confused_predictions,
 )
 
 # A trimmed version of the real reports/lda_baseline_results.json structure
@@ -141,3 +144,69 @@ def test_build_final_results_table_resolves_real_lda_shape():
     assert "0.10992662658476422" in table
     assert "0.1327" in table
     assert "N/A" not in table
+
+def test_find_collapsed_classes_default_threshold_finds_zero_recall():
+    report = {
+        "rest": {"precision": 0.8, "recall": 0.9, "f1-score": 0.85},
+        "2_3": {"precision": 0.0, "recall": 0.0, "f1-score": 0.0},
+        "2_5": {"precision": 0.0, "recall": 0.0, "f1-score": 0.0},
+        "2_1": {"precision": 0.1, "recall": 0.05, "f1-score": 0.07},
+        "accuracy": 0.5,
+        "macro avg": {"precision": 0.1, "recall": 0.1, "f1-score": 0.1},
+        "weighted avg": {"precision": 0.5, "recall": 0.5, "f1-score": 0.5},
+    }
+    assert find_collapsed_classes(report) == ["2_3", "2_5"]
+
+def test_find_collapsed_classes_respects_custom_threshold():
+    report = {
+        "2_1": {"precision": 0.1, "recall": 0.01, "f1-score": 0.02},
+        "2_2": {"precision": 0.1, "recall": 0.5, "f1-score": 0.2},
+    }
+    assert find_collapsed_classes(report, threshold = 0.02) == ["2_1"]
+
+def test_class_f1_gap_table_sorts_by_gap_descending():
+    lda_report = {"2_12": {"f1-score": 0.1781}, "2_13": {"f1-score": 0.0023}, "accuracy": 0.5}
+    cnn_report = {"2_12": {"f1-score": 0.0427}, "2_13": {"f1-score": 0.4789}, "accuracy": 0.6}
+
+    table = class_f1_gap_table(lda_report, cnn_report)
+
+    assert table[0]["class"] == "2_13"
+    assert table[0]["gap_cnn_minus_lda"] > 0
+    assert table[-1]["class"] == "2_12"
+    assert table[-1]["gap_cnn_minus_lda"] < 0
+
+def test_class_f1_gap_table_only_includes_classes_in_both_reports():
+    lda_report = {"2_1": {"f1-score": 0.1}, "accuracy": 0.5}
+    cnn_report = {"2_1": {"f1-score": 0.2}, "2_2": {"f1-score": 0.3}, "accuracy": 0.5}
+
+    table = class_f1_gap_table(lda_report, cnn_report)
+
+    assert [row["class"] for row in table] == ["2_1"]
+
+def test_top_confused_predictions_excludes_diagonal_by_default():
+    target_names = ["rest", "2_1", "2_2"]
+    cm = np.array(
+        [
+            [80, 15, 5],
+            [10, 70, 20],
+            [5, 25, 70],
+        ]
+    )
+    result = top_confused_predictions(cm, target_names, "2_1", top_n = 2)
+
+    assert result[0]["predicted_class"] == "2_2"
+    assert result[0]["count"] == 20
+    assert result[0]["fraction_of_true_class"] == 0.2  # 20/100
+    assert result[1]["predicted_class"] == "rest"
+    assert result[1]["count"] == 10
+
+def test_top_confused_predictions_returns_empty_when_no_misclassifications():
+    target_names = ["rest", "2_1", "2_2"]
+    cm = np.array([[10, 0, 0], [0, 5, 0], [0, 0, 5]])
+    assert top_confused_predictions(cm, target_names, "rest", top_n = 3) == []
+
+def test_top_confused_predictions_raises_on_unknown_class():
+    target_names = ["rest", "2_1"]
+    cm = np.array([[1, 0], [0, 1]])
+    with pytest.raises(ValueError, match = "not found in target_names"):
+        top_confused_predictions(cm, target_names, "bogus", top_n = 1)
