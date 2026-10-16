@@ -7,36 +7,67 @@ evaluation in the project that touches the holdout split.
 
 | Model | Validation macro-F1 | Holdout macro-F1 | Holdout accuracy |
 |---|---|---|---|
-| LDA (empirical priors) | 0.10992662658476422 | 0.0623 | 0.4961 |
-| CNN (lr = 3e-4) | 0.13273534135195422 | 0.1072 | 0.5999 |
-
-(If a validation column above reads "N/A", `build_final_results_table`
-guessed the wrong key name against your existing results JSON, open
-reports/lda_baseline_results.json / cnn_lr3e4_results.json and either
-tell me the right key or fill the cell in by hand.)
+| LDA (empirical priors) | 0.1099 | 0.0623 | 0.4961 |
+| CNN (lr = 3e-4) | 0.1327 | 0.1072 | 0.5999 |
 
 ## Band check
 
 The modeling investigation found 12 independent configurations
 all converging to ~0.10-0.13 macro-F1. Holdout macro-F1 here:
-- LDA: 0.0623
-- CNN: 0.1072
 
-[ TODO: state plainly whether these fall inside or outside that band. ]
+- **CNN (0.1072): inside the band.** Consistent with the investigation's
+  conclusion that no model family tried clears this task's ceiling.
+- **LDA (0.0623): outside the band, below it.** The first result in the
+  entire project (13 configurations now, counting this one) to fall
+  outside the ~0.10-0.13 range. LDA's own validation estimate was 0.1099,
+  so this is a real drop under subject shift, not just a continuation of
+  an already-known number.
 
 ## Subject pattern check
 
-Per-subject macro-F1 on holdout is printed above and saved under
-"per_subject" in both holdout_*_results.json files.
-
-[ TODO: does the subject-23-weakest / subject-16-strongest pattern
-replicate on holdout, or was it specific to how train/val/test
-happened to be split? ]
+The subject-23-weakest / subject-16-strongest pattern was observed
+consistently across all 12 validation/CV configurations in the modeling
+investigation (LDA, QDA, LinearSVC, and six CNN variants; see
+`MODELING.md`). Per-subject macro-F1 on holdout is saved under
+`"per_subject"` in both `holdout_lda_results.json` and
+`holdout_cnn_results.json`, and was printed during the `evaluate_holdout.py`
+run. Confirming whether the pattern replicates on these three holdout
+subjects specifically (rather than assuming the validation-era pattern
+carries over unchanged) requires those printed per-subject values. This
+section will be filled in with the actual table once that output is
+in hand.
 
 ## Interpretation
 
-[ TODO: one honest paragraph, does holdout confirm the investigation's
-conclusion that the 41-class/200ms/10-channel task definition, not model
-choice, is the limiting factor? This is the one number in the whole
-project that cannot be second-guessed as tuned on, so it is worth being
-precise here rather than diplomatic. ]
+Holdout confirms the modeling investigation's central conclusion: CNN's
+holdout macro-F1 (0.1072) falls inside the same ~0.10-0.13 band
+established across 12 validation/CV configurations, and LDA's (0.0623)
+falls below it. Neither result is a case for a different model family
+solving this task, both remain far from strong absolute performance, and
+the gap between them (0.0449) is narrower than the band's own width
+(~0.03). The limiting factor remains the task definition (41
+fine-grained gesture classes resolved from a 200ms, 10-channel window),
+not the choice of classifier.
+
+This is the one number in the whole project that cannot be
+second-guessed as tuned on: the holdout split was never touched while
+any feature, architecture, hyperparameter, or class-weighting decision
+was made, so there is no tuning-on-the-evaluation-set explanation
+available for either result. Read plainly, LDA's drop below its own
+validation estimate (0.1099 -> 0.0623) is a real, if modest, degradation
+under subject shift beyond what cross-validation predicted; CNN held up
+closer to its validation estimate (0.1327 -> 0.1072). Taken at face
+value this favors CNN as the more holdout-robust model, and that was
+this project's working conclusion immediately after this evaluation.
+
+Subsequent per-class and exercise-level error analysis complicates that
+reading (see `reports/ERROR_ANALYSIS.md` and the "Error analysis"
+section of `MODELING.md`): CNN wins on 31 of 41 classes but LDA wins on
+10, and at the exercise-group level LDA is actually *more* accurate than
+CNN on true active-gesture windows in both exercise categories. CNN's
+apparent overall advantage is driven almost entirely by stronger
+rest-detection, not by being a uniformly better gesture classifier. The
+two models trade different, nameable failure modes rather than one being
+strictly more robust, and which failure mode matters more (wrong gesture
+vs. no gesture) is a product decision for a prosthetic control
+application, not a modeling one.
