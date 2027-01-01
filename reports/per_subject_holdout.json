@@ -1,0 +1,53 @@
+{
+  "subjects": [
+    "4",
+    "13",
+    "18"
+  ],
+  "rows": [
+    {
+      "subject": "4",
+      "lda_macro_f1": 0.042,
+      "cnn_macro_f1": 0.0627,
+      "cnn_minus_lda": 0.020700000000000003
+    },
+    {
+      "subject": "13",
+      "lda_macro_f1": 0.0569,
+      "cnn_macro_f1": 0.0765,
+      "cnn_minus_lda": 0.0196
+    },
+    {
+      "subject": "18",
+      "lda_macro_f1": 0.0752,
+      "cnn_macro_f1": 0.1685,
+      "cnn_minus_lda": 0.09330000000000001
+    }
+  ],
+  "lda": {
+    "strongest": "18",
+    "weakest": "4",
+    "spread": 0.0332,
+    "order_best_to_worst": [
+      "18",
+      "13",
+      "4"
+    ]
+  },
+  "cnn": {
+    "strongest": "18",
+    "weakest": "4",
+    "spread": 0.1058,
+    "order_best_to_worst": [
+      "18",
+      "13",
+      "4"
+    ]
+  },
+  "same_subject_ranking": true,
+  "subjects_where_cnn_higher": [
+    "4",
+    "13",
+    "18"
+  ]
+}

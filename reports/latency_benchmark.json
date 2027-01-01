@@ -1,0 +1,20 @@
+{
+  "window_step_ms": 50.0,
+  "n_warmup": 20,
+  "n_timed": 500,
+  "lda_empirical_priors": {
+    "mean_ms": 0.024874257971532643,
+    "median_ms": 0.023083004634827375,
+    "p95_ms": 0.03205863176845013,
+    "std_ms": 0.00863249380251678,
+    "n_timed": 500
+  },
+  "cnn_lr3e4": {
+    "mean_ms": 0.1645224728854373,
+    "median_ms": 0.16458300524391234,
+    "p95_ms": 0.18157703452743582,
+    "std_ms": 0.011521483271767463,
+    "n_timed": 500
+  },
+  "note": "Model inference only, CPU (LDA includes scaler.transform if the bundle stored one). LDA's real deployment path additionally requires live MAV/RMS/WL/SSC feature extraction from the raw window, not measured here since this pipeline consumes precomputed features. The CNN's raw-signal path has no equivalent extra step."
+}

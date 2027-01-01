@@ -13,7 +13,7 @@ try first."
 ZC columns are excluded here, at modeling time, not deleted from the
 saved `.npz` files. See FEATURES.md for the full reasoning: the signal
 is confirmed rectified, so ZC is structurally constant (zero variance),
-which is a real numerical-stability risk for LDA's covariance based fit,
+which is a real numerical-stability risk for LDA's covariance-based fit,
 not just an uninformative column. `src.baselines.select_feature_columns`
 does this exclusion, tested to confirm it cannot silently exclude
 everything (a guard against a typo'd prefix removing the whole feature
@@ -37,7 +37,7 @@ encoding and every other train-derived artifact only on train.
 Two numbers, answering two different questions:
 
 1. **Validation accuracy** (3 subjects, never trained on): the actual
-   deployment question. Does this generalize to a genuinely new person?
+   deployment question, does this generalize to a genuinely new person?
 2. **6-fold GroupKFold CV within the 18 train subjects** (3 held-out
    subjects per fold, matching the validation set's size on purpose, so
    the two numbers are directly comparable): a robustness check on that
@@ -84,13 +84,13 @@ consistency check did not fire (CV mean accuracy 0.6014, CV mean
 macro-F1 0.1003. Both close to the validation numbers, so this is not
 an unusually easy or hard validation draw).
 
-Hypothesis 1 tested: majority class bias from the empirical prior.
+Hypothesis 1 tested: majority-class bias from the empirical prior.
 Re-run with `priors` forced uniform: accuracy fell to 0.4051 (losing on
 rest, which empirical priors were getting mostly right) while macro-F1
 only rose to 0.1202. A real but marginal move, not a fix. Most of the
 macro-F1 ceiling survives the prior change untouched.
 
-Hypothesis 2 tested: LDA's shared covariance assumption. Built
+Hypothesis 2 tested: LDA's shared-covariance assumption. Built
 `scripts/train_qda_diagnostic.py` to isolate exactly this one variable.
 QDA fits a separate covariance matrix per class instead of one shared
 matrix, with every other part of the pipeline (features, scaler
@@ -123,7 +123,7 @@ training class has 10,560 samples against 40 features, far above the
 MAV/RMS near-redundancy finding: two near-duplicate feature blocks
 make any per-class covariance matrix structurally close to singular
 regardless of sample size. Worth a closer look before relying on any
-covariance based method again (dropping one of MAV/RMS, or combining
+covariance-based method again (dropping one of MAV/RMS, or combining
 them), not addressed here since it does not change this diagnostic's
 conclusion either way (QDA still does not help even in the one feature
 block that is conditioned fine).
@@ -171,7 +171,7 @@ CV protocol.
 
 Implementation notes, both driven by the dataset's scale
 (~1.26M training windows, 40 features):
-- `dual = False`, scikit-learn's own guidance for n_samples >> n_features,
+- `dual = False` - scikit-learn's own guidance for n_samples >> n_features,
   true here by four orders of magnitude.
 - `max_iter` raised from sklearn's default (1000), and liblinear's
   `ConvergenceWarning` is caught and reported explicitly rather than left
@@ -180,21 +180,21 @@ Implementation notes, both driven by the dataset's scale
   genuinely poor max-margin fit, and the script says which one it is
   rather than letting the two get conflated.
 
-Class-weight comparison (unweighted vs. `class_weight = "balanced"`) runs
+Class-weight comparison (unweighted vs. `class_weight="balanced"`) runs
 parallel to the priors comparison, same question, asked of a
 discriminative method's loss function instead of a generative method's
 decision rule. The script applies the same discipline previously learnt the
 hard way: it does not default to saving whichever variant has the higher
 macro-F1. It only prefers the balanced model if the macro-F1 gain clears
 the run's own CV fold-to-fold spread (the noise floor) *and* the accuracy
-cost stays under 10 points, otherwise it saves the unweighted model and
+cost stays under 10 points; otherwise it saves the unweighted model and
 says so explicitly, console output included. Verified against two
 synthetic scenarios before trusting it on real data: one where balanced
 weights genuinely help (clearly separable classes, imbalanced counts,
 script correctly saved the balanced model) and one with heavy class
 overlap mirroring the real EMG ceiling (balanced and unweighted converged
 to the same result, script correctly saved unweighted, matching the
-"do not assume the bias correction is a free win" lesson).
+"do not assume the bias-correction is a free win" lesson).
 
 Also pulls in `lda_baseline_results.json` and `qda_diagnostic_results.json`
 if present (never hardcoded) for a single six-row macro-F1 table across
@@ -232,7 +232,7 @@ whole exercise was set up to answer:
 Spread across all six: **0.0243** (0.0959-0.1202). No convergence warnings
 on either fit (`max_iter = 5000` was enough both times) and no thin-class
 issue, so there is no numerical-artifact explanation for the result either.
-These are clean fits. Both class-weight variants converged. The script's
+These are clean fits. Both class-weight variants converged; the script's
 own decision rule correctly declined to save the balanced model (macro-F1
 gain of 0.0166 did not clear the run's CV fold-to-fold spread of
 0.031-0.036, and cost 3.6 accuracy points). The lesson held up
@@ -244,7 +244,7 @@ result of any variant tried across three model families. A purely
 discriminative, max-margin method does not do better than either
 generative method here, if anything slightly worse before weighting is
 accounted for. Combined with LDA and QDA's results, **three structurally
-different classical approaches, shared-covariance generative,
+different classical approaches - shared-covariance generative,
 per-class-covariance generative, margin-based discriminative, all land
 within a quarter-point-of-macro-F1 band (~0.08-0.12), regardless of how
 class imbalance is handled in each.** That rules out model family as the
@@ -300,7 +300,7 @@ map, which is a real trade-off made explicitly: global average pooling
 discards whatever within-window timing survives the two poolings (5
 remaining positions) in exchange for a far smaller classifier (128 ->
 41 instead of 640 -> 41), meaningful given several active classes have
-only ~10-16k training windows. Flagged as a one line change to revisit
+only ~10-16k training windows. Flagged as a one-line change to revisit
 later if the baseline underfits active classes specifically, not
 treated as settled.
 
@@ -308,7 +308,7 @@ treated as settled.
 
 `scripts/prepare_cnn_splits.py` joins `windows_metadata.parquet` to the
 existing subject split (reused from `config.yaml`, same
-`validate_subject_split` check as every other split consuming script,
+`validate_subject_split` check as every other split-consuming script,
 the split is derived once, never re-derived) and the existing
 label encoding (`src.labels.build_label_encoding`, shared with every
 classical baseline. Label 7 means the same gesture everywhere in this
@@ -319,13 +319,13 @@ zero benefit when a `window_index` position is all any split actually
 needs. Each split gets a small `.npz` of indices + labels instead.
 
 `src/cnn_dataset.py`'s `EMGWindowDataset` reads the shared array via
-`np.load(..., mmap_mode = "r")`, so the OS pages data in from disk on
+`np.load(..., mmap_mode="r")`, so the OS pages data in from disk on
 demand rather than this process holding ~1.5GB in RAM on top of whatever
 the model/optimizer/DataLoader workers need. The memmap is opened
 lazily, once per process, on first `__getitem__` call, not in
-`__init__`, because a memmap opened in the main process does not
+`__init__` - because a memmap opened in the main process does not
 reliably survive being forked to `DataLoader` worker processes
-(`num_workers > 0`) across platforms. This way each worker opens its own
+(`num_workers > 0`) across platforms; this way each worker opens its own
 independent handle on first use.
 
 Per-channel normalization statistics (mean, std) are computed from TRAIN
@@ -355,7 +355,7 @@ like it is improving.
 
 ### Two real bugs found during verification, not assumed away
 
-1. **A false claim in the first draft.** The train `DataLoader` uses
+1. **A false claim in my own first draft.** The train `DataLoader` uses
    `drop_last = True`, and the comment originally justified this by saying
    `BatchNorm1d` would crash on a stray final batch of size 1. Direct
    testing (`model.train(); model(torch.randn(1, 10, 20))`) showed it
@@ -462,7 +462,7 @@ ceiling" yet:
 Both variants show the same pattern regardless of class weighting, which
 points at the learning rate / regularization being too aggressive for
 this setup rather than anything specific to how class imbalance is
-handled and as in every prior comparison in this project, unweighted
+handled and, as in every prior comparison in this project, unweighted
 beat balanced at their respective peaks (0.1329 vs 0.1159), so class
 weighting is not the lever to reach for first. Per-subject pattern also
 held again: subject 23 was the weakest of the three validation subjects
@@ -477,10 +477,10 @@ balanced at every peak so far, so the sweep focused there):
 
 | Config | Best epoch | Val macro-F1 |
 |---|---:|---:|
-| lr = 1e-3 ( default) | 1 | 0.1329 |
-| lr = 3e-4 | 10 | 0.1327 |
-| lr = 1e-4 | 5 | 0.1293 |
-| lr = 1e-3, weight_decay = 1e-3 | 8 | 0.1280 |
+| lr=1e-3 (Day 8 default) | 1 | 0.1329 |
+| lr=3e-4 | 10 | 0.1327 |
+| lr=1e-4 | 5 | 0.1293 |
+| lr=1e-3, weight_decay=1e-3 | 8 | 0.1280 |
 
 Spread across all four best-epoch results: **0.0049**, tighter than the
 classical baselines' own CV fold-to-fold noise (0.03-0.05). That settles
@@ -519,7 +519,7 @@ weakest: 0.575/0.594/0.587 across the three sweeps; subject 16
 strongest throughout), now observed consistently across seven
 independent model configurations (LDA x2, QDA x2, LinearSVC x2, CNN x5).
 That consistency is itself evidence this is a real subject-level effect
-in the data, not model noise and is flagged again.
+in the data, not model noise, and is flagged again.
 
 ### One more cheap, previously-flagged experiment before closing out modeling
 
@@ -553,16 +553,16 @@ from a 200ms, 10-channel surface window) rather than any specific
 modeling choice. If it does notably better, that is a real result worth
 chasing further.
 
-### Result: pool_positions = 5 confirms global average pooling was the right choice
+### Result: pool_positions=5 confirms global average pooling was the right choice
 
 | Variant | Best epoch val macro-F1 | Typical/mean val macro-F1 | Parameters | Final train loss |
 |---|---:|---:|---:|---:|
-| pool_positions = 1 (global average, kept) | 0.1327 | ~0.1284 | 38,281 | ~0.98 |
-| pool_positions = 5 (fully flattened) | 0.1229 | ~0.1140 | 59,273 | ~1.14 |
+| pool_positions=1 (global average, kept) | 0.1327 | ~0.1284 | 38,281 | ~0.98 |
+| pool_positions=5 (fully flattened) | 0.1229 | ~0.1140 | 59,273 | ~1.14 |
 
-pool_positions = 5 is worse on every axis that matters: lower best-epoch
+pool_positions=5 is worse on every axis that matters: lower best-epoch
 macro-F1 (0.1229 vs 0.1327), lower typical macro-F1 (~0.1140 vs ~0.1284),
-more than 50% more parameters for a worse result (59,273 vs 38,281) and
+more than 50% more parameters for a worse result (59,273 vs 38,281), and
 a *higher* final training loss (~1.14 vs ~0.98) despite the extra
 capacity, the signature of mild overfitting rather than the extra
 positions being used productively. This settles the question flagged
@@ -579,8 +579,8 @@ across four structurally different approaches:
 - LDA: empirical priors, uniform priors (2 configurations)
 - QDA: empirical priors, uniform priors (2 configurations)
 - LinearSVC: unweighted, balanced (2 configurations)
-- CNN: lr = 1e-3 (default), lr = 3e-4, lr = 1e-4, lr = 1e-3 +
-  weight_decay = 1e-3, pool_positions = 5, class-weighting balanced
+- CNN: lr=1e-3 (Day 8 default), lr=3e-4, lr=1e-4, lr=1e-3 +
+  weight_decay=1e-3, pool_positions=5, class-weighting balanced
   (6 configurations)
 
 All twelve land in the same **~0.10-0.13 macro-F1 band**. The spread
@@ -593,7 +593,7 @@ strategies all converge to the same place.
 
 The subject-23-weakest / subject-16-strongest pattern has now been
 observed in every one of the 12 configurations, independent of model
-family, feature representation or hyperparameters, the single most
+family, feature representation, or hyperparameters, the single most
 consistent finding in the entire modeling investigation, more consistent
 than any model-level result.
 
@@ -602,7 +602,7 @@ model.** 41 fine-grained gesture classes resolved from a 200ms,
 10-channel sEMG window do not carry enough separable signal for any of
 the four approaches tried, generative or discriminative, hand-crafted or
 learned features, shallow or more heavily parameterized, to clear this
-band. No further classical or CNN variant is planned. The next step is a
+band. No further classical or CNN variant is planned; the next step is a
 single, disciplined evaluation on the untouched holdout split, not more
 tuning.
 
@@ -615,18 +615,21 @@ never on the holdout split:
   from the uniform-priors save (see "Baseline model decision, reversed"
   above); empirical priors is both the stronger accuracy result and the
   more deployment-honest fit.
-- **CNN, lr = 3e-4** (`models/cnn_lr3e4.pt`), chosen over the nominally
-  higher scoring lr = 1e-3 run (0.1329 at a single best epoch) because
-  lr = 3e-4 holds a stable ~0.125-0.133 plateau across 18 epochs rather
-  than peaking once and declining. It is the more reliable checkpoint to
+- **CNN, lr=3e-4** (`models/cnn_lr3e4.pt`), chosen over the nominally
+  higher-scoring lr=1e-3 run (0.1329 at a single best epoch) because
+  lr=3e-4 holds a stable ~0.125-0.133 plateau across 18 epochs rather
+  than peaking once and declining; it is the more reliable checkpoint to
   trust, not the artifact of a lucky epoch selection.
 
 ## Final holdout evaluation
 
-Both models above were evaluated exactly once on the holdout split
-(3 subjects, `config.yaml` `holdout: [4, 13, 18]`), which had not
-influenced a single prior decision, feature, architecture, hyperparameter,
-or class-weighting choice.
+Both models above were evaluated on the holdout split (3 subjects,
+`config.yaml` `holdout: [4, 13, 18]`), which had not influenced a single
+prior decision, feature, architecture, hyperparameter, or class-weighting
+choice, and no decision was made using its results. The evaluation script
+was executed more than once during development (after bug fixes, and once
+more to save the confusion matrices), always on the same two
+already-chosen models.
 
 | Model | Validation macro-F1 | Holdout macro-F1 | Holdout accuracy |
 |---|---:|---:|---:|
@@ -637,17 +640,19 @@ CNN's holdout macro-F1 (0.1072) falls inside the ~0.10-0.13 band
 identified above. LDA's (0.0623) falls below it, the first result in
 this project to land outside that band, and a reminder that the band was
 established on validation/CV estimates, not a guaranteed floor. Full
-detail, including per-subject and per-class breakdowns: `reports/HOLDOUT_RESULTS.md`.
+detail: `reports/HOLDOUT_RESULTS.md`; per-class and exercise-level
+breakdowns are in `reports/ERROR_ANALYSIS.md` and the per-subject
+breakdown in `reports/per_subject_holdout.md`.
 
 ## Error analysis
 
 The holdout evaluation showed CNN's holdout macro-F1 inside the established
-~0.10-0.13 band and LDA's below it and framed CNN as the more
+~0.10-0.13 band and LDA's below it, and framed CNN as the more
 robust model under subject shift. Error analysis complicates that framing.
 
 **Collapse is fully LDA-specific.** LDA has 4 classes with recall exactly 0
 on holdout (`2_3`, `2_5`, `2_6`, `3_9`, never predicted once). CNN has 0.
-This part of the framing holds.
+This part of the Day 10 framing holds.
 
 **But CNN does not win on every class.** Across all 41 classes, CNN wins on
 31 and LDA wins on 10. `2_13` (LDA F1 0.0023, CNN F1 0.4789) was the
@@ -682,3 +687,59 @@ by the same ~0.10-0.13 macro-F1 band regardless of which failure mode they
 exhibit.
 
 Full detail: `reports/ERROR_ANALYSIS.md`.
+
+## Inference latency
+
+Speed does not separate the two models. Single-window CPU inference takes
+about 0.025 ms for LDA (scaler + predict) and 0.165 ms for the CNN (means),
+roughly 300x inside the 50 ms window step. This is a laptop-CPU best case
+that excludes LDA's live feature extraction and is not an embedded-hardware
+claim; see `reports/LATENCY_BENCHMARK.md` for the method and its limits.
+
+---
+
+# v2 modeling decisions (calibrated, 8 gestures)
+
+Everything above is v1 and is kept as written. This section records what v2 changed and why. The full pre-test protocol is in `V2_PROTOCOL.md`; results are in `reports/V2_RESULTS.md`.
+
+## Why the target changed
+
+v1 plateaued at 0.10-0.13 macro-F1 for 41 classes across 12 configurations. Before building v2, a quick check on development subjects showed that fewer classes, per-subject normalisation, smoothing and gradient boosting together moved a zero-shot (no calibration) model only to about 0.40-0.44 macro-F1. So 80% was set as a target for a **calibrated** user with a **small vocabulary**, not for a new user with no recording.
+
+## Decisions
+
+| Decision | v1 | v2 | Reason |
+|---|---|---|---|
+| Classes | 41 | 8 gestures + rest | Fewer, more separable classes |
+| How gestures were chosen | All of exercises B and C | Greedy backward elimination on development subjects (per-subject LDA, select on repetitions 8, 9) | Data-driven rather than a guess; disclosed as vocabulary design |
+| Model | LDA, CNN | Two-stage HistGradientBoosting: rest vs active, then which gesture | Rest dominates (87% of windows); separating it from gesture identity helps both stages |
+| User data | None | First k repetitions of each gesture, weight 100 | Within-person data is the one thing that moved results past 0.8 |
+| Smoothing | None | Causal moving average over 5 windows | Small gain; adds up to 200 ms delay |
+| Evaluation | Subject holdout | Same-person later repetitions (2, 5, 10) after calibration; development 24 subjects, test 3 subjects | Matches how a prosthesis would be fitted |
+| Metrics | Accuracy, macro-F1 | End-to-end macro-F1 and balanced accuracy, plus gesture-only accuracy and macro-F1 | Accuracy is 87%+ for a model that never predicts a gesture |
+
+## Why gradient boosting and not the CNN here
+
+On same-person data (7-class set) boosting reached 0.75-0.77 macro-F1 against 0.66-0.67 for LDA. No CNN was trained for the v2 results above: the analysis machine had no PyTorch. A CNN rung (pre-train on other people, fine-tune on calibration data) has since been set up and pre-registered in `V2_PROTOCOL.md`; it has not been run, and nothing in this repo supports a claim that it would do better.
+
+## Leakage controls
+
+- Rest windows inherit the repetition of the preceding movement (forward fill, then back fill per subject and exercise), so no repetition straddles the calibration/evaluation boundary.
+- Early stopping was turned off for boosting. The default holds out a random slice of training windows, and overlapping windows would leak across it.
+- The test split cannot be loaded without `allow_test=True`, and the test script refuses to run twice without `--force`.
+- The 3 v1 holdout subjects were moved into development because v1 had already analysed their errors in detail.
+
+## Tried and dropped
+
+- Electrode-shift augmentation (rolling the 8 ring channels): gesture accuracy 0.810 versus 0.842 without it at k = 3. DB1 has no real electrode shift to protect against.
+- Per-subject normalisation, log features: no gain without calibration.
+- Stage-1 smoothing, threshold sweeps: no gain.
+- An a priori functional vocabulary of 6 gestures: worse than the data-selected 8 at k = 3 (0.771 versus 0.842 gesture accuracy).
+
+## Result and what it says
+
+On the final test subjects at k = 5: gesture accuracy 0.896, balanced accuracy 0.806, end-to-end macro-F1 0.755; without calibration macro-F1 0.381. Development (24 subjects) gave 0.795 end-to-end macro-F1 at k = 5, so the test result is 0.04 lower; this cannot be separated into optimism from development choices versus a small test sample. The remaining error is mostly rest windows predicted as gestures (about 2.9% far from label changes), which costs precision on every gesture class because rest is so abundant.
+
+## Limits
+
+100 Hz smoothed envelope data; intact-limbed subjects; 3 test subjects; vocabulary selected to be separable; calibration time (about 5.7 minutes at k = 5) is estimated from recording durations rather than measured; the gesture names are not stated until verified against the official Ninapro DB1 movement list.

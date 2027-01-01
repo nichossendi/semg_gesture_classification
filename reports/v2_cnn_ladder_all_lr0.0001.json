@@ -1,0 +1,1011 @@
+{
+  "tag": "all_lr0.0001",
+  "cnn_config": {
+    "pretrain_epochs": 8,
+    "batch_size": 512,
+    "pretrain_lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "pool_positions": 1,
+    "finetune_epochs": 5,
+    "finetune_lr": 0.0001,
+    "finetune_scope": "all",
+    "finetune_calibration_weight": 10.0,
+    "replay_ratio": 1.0,
+    "seed": 0,
+    "device": "auto"
+  },
+  "protocol": {
+    "vocabulary": [
+      "2_3",
+      "2_7",
+      "2_13",
+      "2_16",
+      "3_17",
+      "3_20",
+      "3_22",
+      "3_23"
+    ],
+    "evaluation_repetitions": [
+      2,
+      5,
+      10
+    ],
+    "calibration_order": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "smoothing_window": 5,
+    "cv_folds": 6,
+    "n_subjects": 24
+  },
+  "summary": {
+    "cnn_zero_shot": {
+      "macro_f1": {
+        "mean": 0.39468784921289607,
+        "std": 0.1028407301506723
+      },
+      "balanced_accuracy": {
+        "mean": 0.40285229981388754,
+        "std": 0.10596569954402447
+      },
+      "accuracy": {
+        "mean": 0.9132299836960863,
+        "std": 0.027382285403773108
+      },
+      "gesture_accuracy": {
+        "mean": 0.4871629688410044,
+        "std": 0.13564235057946356
+      },
+      "gesture_macro_f1": {
+        "mean": 0.4548552470822253,
+        "std": 0.14049791870419617
+      }
+    },
+    "cnn_calibrated_k1": {
+      "macro_f1": {
+        "mean": 0.5297189135314081,
+        "std": 0.08773834656714319
+      },
+      "balanced_accuracy": {
+        "mean": 0.5216603747498817,
+        "std": 0.0811625171841574
+      },
+      "accuracy": {
+        "mean": 0.9315951407882975,
+        "std": 0.014385807695429026
+      },
+      "gesture_accuracy": {
+        "mean": 0.6281788938907591,
+        "std": 0.1089199582552534
+      },
+      "gesture_macro_f1": {
+        "mean": 0.6144614688722873,
+        "std": 0.11236811778565343
+      }
+    },
+    "cnn_calibrated_k3": {
+      "macro_f1": {
+        "mean": 0.6315935202913766,
+        "std": 0.0849600177606477
+      },
+      "balanced_accuracy": {
+        "mean": 0.6192321303203863,
+        "std": 0.08443625053094622
+      },
+      "accuracy": {
+        "mean": 0.9431807616266547,
+        "std": 0.012812024394251185
+      },
+      "gesture_accuracy": {
+        "mean": 0.7376052262074629,
+        "std": 0.08477127122378084
+      },
+      "gesture_macro_f1": {
+        "mean": 0.7286326422483483,
+        "std": 0.08748514299314746
+      }
+    },
+    "cnn_calibrated_k5": {
+      "macro_f1": {
+        "mean": 0.6787721410437001,
+        "std": 0.07548142271743657
+      },
+      "balanced_accuracy": {
+        "mean": 0.6678477151363748,
+        "std": 0.07987232567396443
+      },
+      "accuracy": {
+        "mean": 0.9479444173945519,
+        "std": 0.012358407305691982
+      },
+      "gesture_accuracy": {
+        "mean": 0.786249673634825,
+        "std": 0.06866472385956553
+      },
+      "gesture_macro_f1": {
+        "mean": 0.7812695379642935,
+        "std": 0.06974457685149663
+      }
+    },
+    "cnn_calibrated_k7": {
+      "macro_f1": {
+        "mean": 0.700481020426501,
+        "std": 0.07082947492314352
+      },
+      "balanced_accuracy": {
+        "mean": 0.6915980404239894,
+        "std": 0.07524870226979961
+      },
+      "accuracy": {
+        "mean": 0.9504037134827105,
+        "std": 0.012460852303803208
+      },
+      "gesture_accuracy": {
+        "mean": 0.8106973995262473,
+        "std": 0.058779711175074426
+      },
+      "gesture_macro_f1": {
+        "mean": 0.8067393262231323,
+        "std": 0.05938817109564443
+      }
+    }
+  },
+  "per_subject": {
+    "cnn_zero_shot": {
+      "6": {
+        "accuracy": 0.9045338441890166,
+        "balanced_accuracy": 0.6454434813233606,
+        "macro_f1": 0.5756773637781581,
+        "gesture_accuracy": 0.7069864442127216,
+        "gesture_macro_f1": 0.6915674896764734
+      },
+      "7": {
+        "accuracy": 0.9018040401858053,
+        "balanced_accuracy": 0.18831660706416303,
+        "macro_f1": 0.1824254002565907,
+        "gesture_accuracy": 0.16340933767643864,
+        "gesture_macro_f1": 0.1315567730001726
+      },
+      "25": {
+        "accuracy": 0.9125823557769565,
+        "balanced_accuracy": 0.5407940801240608,
+        "macro_f1": 0.5085632820314158,
+        "gesture_accuracy": 0.5679513184584178,
+        "gesture_macro_f1": 0.5645933289936013
+      },
+      "26": {
+        "accuracy": 0.9461969575660528,
+        "balanced_accuracy": 0.49330579715522366,
+        "macro_f1": 0.5226156475891777,
+        "gesture_accuracy": 0.5655637254901961,
+        "gesture_macro_f1": 0.563660030016592
+      },
+      "4": {
+        "accuracy": 0.9084345047923322,
+        "balanced_accuracy": 0.33542518504361435,
+        "macro_f1": 0.3695433305745299,
+        "gesture_accuracy": 0.4200863930885529,
+        "gesture_macro_f1": 0.40175583712845075
+      },
+      "13": {
+        "accuracy": 0.9288201381357384,
+        "balanced_accuracy": 0.3746326010610105,
+        "macro_f1": 0.4212711076849308,
+        "gesture_accuracy": 0.6075235109717868,
+        "gesture_macro_f1": 0.596191973897336
+      },
+      "22": {
+        "accuracy": 0.9255500961333049,
+        "balanced_accuracy": 0.34603947589996475,
+        "macro_f1": 0.3641502945175825,
+        "gesture_accuracy": 0.5313531353135313,
+        "gesture_macro_f1": 0.5018165728565316
+      },
+      "24": {
+        "accuracy": 0.918272218769422,
+        "balanced_accuracy": 0.4314188266008089,
+        "macro_f1": 0.38230432861519126,
+        "gesture_accuracy": 0.4418604651162791,
+        "gesture_macro_f1": 0.407459645055267
+      },
+      "1": {
+        "accuracy": 0.931285367825384,
+        "balanced_accuracy": 0.47320538284519564,
+        "macro_f1": 0.46298787908638606,
+        "gesture_accuracy": 0.47002262443438914,
+        "gesture_macro_f1": 0.4383767616580036
+      },
+      "3": {
+        "accuracy": 0.9253330524985519,
+        "balanced_accuracy": 0.45454214071755694,
+        "macro_f1": 0.40554349879297674,
+        "gesture_accuracy": 0.5436893203883495,
+        "gesture_macro_f1": 0.5290734287390889
+      },
+      "5": {
+        "accuracy": 0.8027094648196741,
+        "balanced_accuracy": 0.22288853927056632,
+        "macro_f1": 0.16616444019546694,
+        "gesture_accuracy": 0.1853932584269663,
+        "gesture_macro_f1": 0.15361050192026743
+      },
+      "9": {
+        "accuracy": 0.9140916808149406,
+        "balanced_accuracy": 0.2894343770783651,
+        "macro_f1": 0.30904475721316,
+        "gesture_accuracy": 0.41637831603229525,
+        "gesture_macro_f1": 0.3838267363020702
+      },
+      "2": {
+        "accuracy": 0.9048584999010488,
+        "balanced_accuracy": 0.2217684639803,
+        "macro_f1": 0.18304398675150446,
+        "gesture_accuracy": 0.17050691244239632,
+        "gesture_macro_f1": 0.1316829041358767
+      },
+      "12": {
+        "accuracy": 0.9220564791619221,
+        "balanced_accuracy": 0.40650636239015875,
+        "macro_f1": 0.41487975166078916,
+        "gesture_accuracy": 0.5293788472299944,
+        "gesture_macro_f1": 0.4644290254056701
+      },
+      "20": {
+        "accuracy": 0.9497336357402817,
+        "balanced_accuracy": 0.5314842213417434,
+        "macro_f1": 0.5141246017672162,
+        "gesture_accuracy": 0.5248146035367941,
+        "gesture_macro_f1": 0.48406812574920033
+      },
+      "23": {
+        "accuracy": 0.9161308051662544,
+        "balanced_accuracy": 0.4468297564718904,
+        "macro_f1": 0.4605992699194235,
+        "gesture_accuracy": 0.5453634085213033,
+        "gesture_macro_f1": 0.5313258722759973
+      },
+      "8": {
+        "accuracy": 0.9100792455301592,
+        "balanced_accuracy": 0.34633684200199516,
+        "macro_f1": 0.3718802172049239,
+        "gesture_accuracy": 0.5477386934673367,
+        "gesture_macro_f1": 0.4927279229576688
+      },
+      "15": {
+        "accuracy": 0.875496493894964,
+        "balanced_accuracy": 0.4915544904171202,
+        "macro_f1": 0.4034102684715219,
+        "gesture_accuracy": 0.5093233883857219,
+        "gesture_macro_f1": 0.4644801635821202
+      },
+      "16": {
+        "accuracy": 0.9217779283858579,
+        "balanced_accuracy": 0.38045893365540073,
+        "macro_f1": 0.36196371571763675,
+        "gesture_accuracy": 0.5018820577164367,
+        "gesture_macro_f1": 0.42843129594575013
+      },
+      "27": {
+        "accuracy": 0.9063339731285989,
+        "balanced_accuracy": 0.33759133147659837,
+        "macro_f1": 0.37315296066724934,
+        "gesture_accuracy": 0.49498495486459376,
+        "gesture_macro_f1": 0.4493487208604066
+      },
+      "10": {
+        "accuracy": 0.9203282002497176,
+        "balanced_accuracy": 0.4264607108218864,
+        "macro_f1": 0.44851709889599234,
+        "gesture_accuracy": 0.6043841336116911,
+        "gesture_macro_f1": 0.5553970541300154
+      },
+      "17": {
+        "accuracy": 0.9301592146090849,
+        "balanced_accuracy": 0.48455173588333295,
+        "macro_f1": 0.49799782572797535,
+        "gesture_accuracy": 0.6425438596491229,
+        "gesture_macro_f1": 0.6375106729849565
+      },
+      "18": {
+        "accuracy": 0.9139566767205922,
+        "balanced_accuracy": 0.41955919523409085,
+        "macro_f1": 0.39786959126965954,
+        "gesture_accuracy": 0.5432489451476793,
+        "gesture_macro_f1": 0.49881599806510496
+      },
+      "21": {
+        "accuracy": 0.926994734710409,
+        "balanced_accuracy": 0.37990665767489207,
+        "macro_f1": 0.374777762720046,
+        "gesture_accuracy": 0.4575235980011105,
+        "gesture_macro_f1": 0.41481909463678446
+      }
+    },
+    "cnn_calibrated_k1": {
+      "6": {
+        "accuracy": 0.9374201787994891,
+        "balanced_accuracy": 0.6358101058673614,
+        "macro_f1": 0.6591611835964344,
+        "gesture_accuracy": 0.7763295099061522,
+        "gesture_macro_f1": 0.7661725916613105
+      },
+      "7": {
+        "accuracy": 0.9136869396132656,
+        "balanced_accuracy": 0.3800258788835386,
+        "macro_f1": 0.3689716227252421,
+        "gesture_accuracy": 0.3914223669923996,
+        "gesture_macro_f1": 0.37827691695270504
+      },
+      "25": {
+        "accuracy": 0.9191708179334726,
+        "balanced_accuracy": 0.6116842927687638,
+        "macro_f1": 0.5686790165181328,
+        "gesture_accuracy": 0.6668356997971603,
+        "gesture_macro_f1": 0.6593215242351947
+      },
+      "26": {
+        "accuracy": 0.9615692554043235,
+        "balanced_accuracy": 0.6455030265750792,
+        "macro_f1": 0.6629033287961176,
+        "gesture_accuracy": 0.6924019607843137,
+        "gesture_macro_f1": 0.6893344288190761
+      },
+      "4": {
+        "accuracy": 0.9126517571884984,
+        "balanced_accuracy": 0.365056075508314,
+        "macro_f1": 0.400412608091009,
+        "gesture_accuracy": 0.5091792656587473,
+        "gesture_macro_f1": 0.4809152772785026
+      },
+      "13": {
+        "accuracy": 0.9422912266681889,
+        "balanced_accuracy": 0.5537221920909882,
+        "macro_f1": 0.5765809867151727,
+        "gesture_accuracy": 0.7880877742946708,
+        "gesture_macro_f1": 0.7622647455993636
+      },
+      "22": {
+        "accuracy": 0.9386883144627216,
+        "balanced_accuracy": 0.48223239974690163,
+        "macro_f1": 0.519668449553996,
+        "gesture_accuracy": 0.6622662266226622,
+        "gesture_macro_f1": 0.6451120572706297
+      },
+      "24": {
+        "accuracy": 0.9307022995649472,
+        "balanced_accuracy": 0.5232869944924758,
+        "macro_f1": 0.49219686948262986,
+        "gesture_accuracy": 0.5644820295983086,
+        "gesture_macro_f1": 0.5514274462229204
+      },
+      "1": {
+        "accuracy": 0.9434114793856103,
+        "balanced_accuracy": 0.5431826889226229,
+        "macro_f1": 0.5667192372158323,
+        "gesture_accuracy": 0.5984162895927602,
+        "gesture_macro_f1": 0.5807535035931739
+      },
+      "3": {
+        "accuracy": 0.9394450002632826,
+        "balanced_accuracy": 0.5828530182936098,
+        "macro_f1": 0.5577616562567145,
+        "gesture_accuracy": 0.7264420331239292,
+        "gesture_macro_f1": 0.7258715469085839
+      },
+      "5": {
+        "accuracy": 0.907487642643559,
+        "balanced_accuracy": 0.44804079543533615,
+        "macro_f1": 0.44336860655763355,
+        "gesture_accuracy": 0.5122574055158324,
+        "gesture_macro_f1": 0.5151019564652959
+      },
+      "9": {
+        "accuracy": 0.9058856819468025,
+        "balanced_accuracy": 0.4476263117439244,
+        "macro_f1": 0.41856887642993956,
+        "gesture_accuracy": 0.5271049596309112,
+        "gesture_macro_f1": 0.5004716859589384
+      },
+      "2": {
+        "accuracy": 0.9216801899861469,
+        "balanced_accuracy": 0.3485573354835513,
+        "macro_f1": 0.32472566674338715,
+        "gesture_accuracy": 0.34735023041474655,
+        "gesture_macro_f1": 0.31288806698432625
+      },
+      "12": {
+        "accuracy": 0.9394215440674106,
+        "balanced_accuracy": 0.5745724813802081,
+        "macro_f1": 0.6062590437483135,
+        "gesture_accuracy": 0.7526580861779518,
+        "gesture_macro_f1": 0.7430972679814327
+      },
+      "20": {
+        "accuracy": 0.9590695711799145,
+        "balanced_accuracy": 0.6196369302824133,
+        "macro_f1": 0.6406032373512072,
+        "gesture_accuracy": 0.638904734740445,
+        "gesture_macro_f1": 0.6321666883725646
+      },
+      "23": {
+        "accuracy": 0.930365485023358,
+        "balanced_accuracy": 0.5051086163064201,
+        "macro_f1": 0.5323098986546433,
+        "gesture_accuracy": 0.6511278195488722,
+        "gesture_macro_f1": 0.6376701548096071
+      },
+      "8": {
+        "accuracy": 0.9360796384832013,
+        "balanced_accuracy": 0.5284980607421214,
+        "macro_f1": 0.5776023534096941,
+        "gesture_accuracy": 0.7621440536013401,
+        "gesture_macro_f1": 0.7430192726713876
+      },
+      "15": {
+        "accuracy": 0.9299269357132349,
+        "balanced_accuracy": 0.5647733213853123,
+        "macro_f1": 0.5437659375364794,
+        "gesture_accuracy": 0.637187000532765,
+        "gesture_macro_f1": 0.6271160923784588
+      },
+      "16": {
+        "accuracy": 0.9346549192364171,
+        "balanced_accuracy": 0.5422829794000587,
+        "macro_f1": 0.5647271848284408,
+        "gesture_accuracy": 0.6706398996235885,
+        "gesture_macro_f1": 0.6645863928313565
+      },
+      "27": {
+        "accuracy": 0.9239374828626268,
+        "balanced_accuracy": 0.4946450877034466,
+        "macro_f1": 0.5331182690758629,
+        "gesture_accuracy": 0.6509528585757272,
+        "gesture_macro_f1": 0.6303697895071432
+      },
+      "10": {
+        "accuracy": 0.9365003864676854,
+        "balanced_accuracy": 0.5567316008927027,
+        "macro_f1": 0.5672197471139562,
+        "gesture_accuracy": 0.6409185803757829,
+        "gesture_macro_f1": 0.6345999737755
+      },
+      "17": {
+        "accuracy": 0.9305661529070655,
+        "balanced_accuracy": 0.5425073344097469,
+        "macro_f1": 0.5355181878057634,
+        "gesture_accuracy": 0.65625,
+        "gesture_macro_f1": 0.6504998610141335
+      },
+      "18": {
+        "accuracy": 0.9151083081985193,
+        "balanced_accuracy": 0.4349869858001489,
+        "macro_f1": 0.43921270208326363,
+        "gesture_accuracy": 0.5733122362869199,
+        "gesture_macro_f1": 0.5531239470473298
+      },
+      "21": {
+        "accuracy": 0.9485621709194005,
+        "balanced_accuracy": 0.5885244798821169,
+        "macro_f1": 0.6131992544639283,
+        "gesture_accuracy": 0.679622431982232,
+        "gesture_macro_f1": 0.6629140645959601
+      }
+    },
+    "cnn_calibrated_k3": {
+      "6": {
+        "accuracy": 0.9585568326947638,
+        "balanced_accuracy": 0.7517485433904025,
+        "macro_f1": 0.7914915530284992,
+        "gesture_accuracy": 0.8633993743482794,
+        "gesture_macro_f1": 0.8601399443736988
+      },
+      "7": {
+        "accuracy": 0.9391271470238738,
+        "balanced_accuracy": 0.5389996362380748,
+        "macro_f1": 0.5606338044819933,
+        "gesture_accuracy": 0.6102062975027145,
+        "gesture_macro_f1": 0.6107779210758735
+      },
+      "25": {
+        "accuracy": 0.9360972735550913,
+        "balanced_accuracy": 0.7587944531032484,
+        "macro_f1": 0.6969535177869371,
+        "gesture_accuracy": 0.8164300202839757,
+        "gesture_macro_f1": 0.8106964318052581
+      },
+      "26": {
+        "accuracy": 0.9773685615158794,
+        "balanced_accuracy": 0.7935052819070936,
+        "macro_f1": 0.8281287442930183,
+        "gesture_accuracy": 0.8615196078431373,
+        "gesture_macro_f1": 0.8639532627425349
+      },
+      "4": {
+        "accuracy": 0.9311821086261981,
+        "balanced_accuracy": 0.5166633911500685,
+        "macro_f1": 0.5436901753975182,
+        "gesture_accuracy": 0.6727861771058316,
+        "gesture_macro_f1": 0.645907195291733
+      },
+      "13": {
+        "accuracy": 0.9493121753524745,
+        "balanced_accuracy": 0.665914253465471,
+        "macro_f1": 0.6670717360813132,
+        "gesture_accuracy": 0.8087774294670846,
+        "gesture_macro_f1": 0.7877261556341372
+      },
+      "22": {
+        "accuracy": 0.9517731254005555,
+        "balanced_accuracy": 0.6319222777055129,
+        "macro_f1": 0.6686671839299707,
+        "gesture_accuracy": 0.7728272827282728,
+        "gesture_macro_f1": 0.7686189766426363
+      },
+      "24": {
+        "accuracy": 0.9442718044333955,
+        "balanced_accuracy": 0.6470539016907254,
+        "macro_f1": 0.633312525698103,
+        "gesture_accuracy": 0.7108879492600423,
+        "gesture_macro_f1": 0.7047689852824555
+      },
+      "1": {
+        "accuracy": 0.9504345189975748,
+        "balanced_accuracy": 0.6231265833913567,
+        "macro_f1": 0.6529245993808376,
+        "gesture_accuracy": 0.6962669683257918,
+        "gesture_macro_f1": 0.6987308020810266
+      },
+      "3": {
+        "accuracy": 0.9463430045811174,
+        "balanced_accuracy": 0.6567026843741407,
+        "macro_f1": 0.6459994495764126,
+        "gesture_accuracy": 0.80868075385494,
+        "gesture_macro_f1": 0.809614371511057
+      },
+      "5": {
+        "accuracy": 0.9235369500213584,
+        "balanced_accuracy": 0.5410704920991498,
+        "macro_f1": 0.5361012868673112,
+        "gesture_accuracy": 0.6792645556690501,
+        "gesture_macro_f1": 0.6659999603421581
+      },
+      "9": {
+        "accuracy": 0.9272212790039616,
+        "balanced_accuracy": 0.47856831702606706,
+        "macro_f1": 0.48941969910010524,
+        "gesture_accuracy": 0.6470588235294118,
+        "gesture_macro_f1": 0.6399355653503256
+      },
+      "2": {
+        "accuracy": 0.9356322976449634,
+        "balanced_accuracy": 0.47548395875903027,
+        "macro_f1": 0.4698994831361943,
+        "gesture_accuracy": 0.5023041474654378,
+        "gesture_macro_f1": 0.4892631050482126
+      },
+      "12": {
+        "accuracy": 0.9448303347756776,
+        "balanced_accuracy": 0.6504522307702906,
+        "macro_f1": 0.6595450770530144,
+        "gesture_accuracy": 0.8433128147733632,
+        "gesture_macro_f1": 0.8323601112459427
+      },
+      "20": {
+        "accuracy": 0.9647660741600296,
+        "balanced_accuracy": 0.6783570670979545,
+        "macro_f1": 0.7031481974945123,
+        "gesture_accuracy": 0.7427267541357673,
+        "gesture_macro_f1": 0.7428273224851667
+      },
+      "23": {
+        "accuracy": 0.9450948062654575,
+        "balanced_accuracy": 0.6013738474873562,
+        "macro_f1": 0.6340046067105515,
+        "gesture_accuracy": 0.7553884711779448,
+        "gesture_macro_f1": 0.7444193358766459
+      },
+      "8": {
+        "accuracy": 0.9450520662780798,
+        "balanced_accuracy": 0.611032255787175,
+        "macro_f1": 0.6680270640561804,
+        "gesture_accuracy": 0.8129536571747628,
+        "gesture_macro_f1": 0.7999318976053811
+      },
+      "15": {
+        "accuracy": 0.940322659736184,
+        "balanced_accuracy": 0.6639420712194726,
+        "macro_f1": 0.6461992691826082,
+        "gesture_accuracy": 0.7432072456046883,
+        "gesture_macro_f1": 0.734748762849692
+      },
+      "16": {
+        "accuracy": 0.9392861177002146,
+        "balanced_accuracy": 0.610561883415185,
+        "macro_f1": 0.6294892319226926,
+        "gesture_accuracy": 0.7521957340025094,
+        "gesture_macro_f1": 0.7488958167242652
+      },
+      "27": {
+        "accuracy": 0.9279407732382781,
+        "balanced_accuracy": 0.523166385732091,
+        "macro_f1": 0.5664956006932798,
+        "gesture_accuracy": 0.7261785356068204,
+        "gesture_macro_f1": 0.6967538033269756
+      },
+      "10": {
+        "accuracy": 0.9478565907604495,
+        "balanced_accuracy": 0.641349329412398,
+        "macro_f1": 0.6612509862543272,
+        "gesture_accuracy": 0.7604384133611691,
+        "gesture_macro_f1": 0.7555551815990955
+      },
+      "17": {
+        "accuracy": 0.9351442087593469,
+        "balanced_accuracy": 0.6465420798777501,
+        "macro_f1": 0.6252963930679123,
+        "gesture_accuracy": 0.7532894736842105,
+        "gesture_macro_f1": 0.7501289646971019
+      },
+      "18": {
+        "accuracy": 0.9207019468055936,
+        "balanced_accuracy": 0.49162464872796324,
+        "macro_f1": 0.49749720256074464,
+        "gesture_accuracy": 0.6133966244725738,
+        "gesture_macro_f1": 0.5893032945451686
+      },
+      "21": {
+        "accuracy": 0.954485621709194,
+        "balanced_accuracy": 0.6636155538612927,
+        "macro_f1": 0.682997099239003,
+        "gesture_accuracy": 0.7490283176013326,
+        "gesture_macro_f1": 0.7361262458238171
+      }
+    },
+    "cnn_calibrated_k5": {
+      "6": {
+        "accuracy": 0.9640485312899106,
+        "balanced_accuracy": 0.8011260292923783,
+        "macro_f1": 0.8273664101283639,
+        "gesture_accuracy": 0.8826903023983316,
+        "gesture_macro_f1": 0.8785263126784362
+      },
+      "7": {
+        "accuracy": 0.944474451766231,
+        "balanced_accuracy": 0.6015234883049919,
+        "macro_f1": 0.620230501137897,
+        "gesture_accuracy": 0.6775244299674267,
+        "gesture_macro_f1": 0.6773300876776558
+      },
+      "25": {
+        "accuracy": 0.9418286999839306,
+        "balanced_accuracy": 0.8288199939546547,
+        "macro_f1": 0.7537636380123763,
+        "gesture_accuracy": 0.8833671399594321,
+        "gesture_macro_f1": 0.8842016542663973
+      },
+      "26": {
+        "accuracy": 0.9809981318388044,
+        "balanced_accuracy": 0.8310356996842536,
+        "macro_f1": 0.8633548952532892,
+        "gesture_accuracy": 0.8988970588235294,
+        "gesture_macro_f1": 0.9024674250344744
+      },
+      "4": {
+        "accuracy": 0.938594249201278,
+        "balanced_accuracy": 0.5869430150558089,
+        "macro_f1": 0.637159319456935,
+        "gesture_accuracy": 0.724622030237581,
+        "gesture_macro_f1": 0.7356261519171683
+      },
+      "13": {
+        "accuracy": 0.9500542268394315,
+        "balanced_accuracy": 0.691612294023089,
+        "macro_f1": 0.6879797521701785,
+        "gesture_accuracy": 0.8338557993730408,
+        "gesture_macro_f1": 0.8149315720285454
+      },
+      "22": {
+        "accuracy": 0.9587694936979277,
+        "balanced_accuracy": 0.7128124180408746,
+        "macro_f1": 0.7409891670285622,
+        "gesture_accuracy": 0.8311331133113311,
+        "gesture_macro_f1": 0.8253238498928048
+      },
+      "24": {
+        "accuracy": 0.9496063807748084,
+        "balanced_accuracy": 0.6994588551739834,
+        "macro_f1": 0.6855112226345629,
+        "gesture_accuracy": 0.7690274841437632,
+        "gesture_macro_f1": 0.7627477710488522
+      },
+      "1": {
+        "accuracy": 0.9528092158447857,
+        "balanced_accuracy": 0.6533807712368777,
+        "macro_f1": 0.6822582920820779,
+        "gesture_accuracy": 0.7381221719457014,
+        "gesture_macro_f1": 0.7406103796176066
+      },
+      "3": {
+        "accuracy": 0.9503449002158917,
+        "balanced_accuracy": 0.6908826141451748,
+        "macro_f1": 0.683798301453431,
+        "gesture_accuracy": 0.8389491719017704,
+        "gesture_macro_f1": 0.8403017277993674
+      },
+      "5": {
+        "accuracy": 0.9289680844571917,
+        "balanced_accuracy": 0.5776006215254698,
+        "macro_f1": 0.5799984567652636,
+        "gesture_accuracy": 0.7298263534218591,
+        "gesture_macro_f1": 0.725444888586863
+      },
+      "9": {
+        "accuracy": 0.9349179400113187,
+        "balanced_accuracy": 0.5727488210706315,
+        "macro_f1": 0.5758193940705416,
+        "gesture_accuracy": 0.7393310265282583,
+        "gesture_macro_f1": 0.7362702131147547
+      },
+      "2": {
+        "accuracy": 0.9448842271917672,
+        "balanced_accuracy": 0.5657914411417105,
+        "macro_f1": 0.5653172680890689,
+        "gesture_accuracy": 0.6036866359447005,
+        "gesture_macro_f1": 0.5908283329266881
+      },
+      "12": {
+        "accuracy": 0.9456274197221589,
+        "balanced_accuracy": 0.6665938745895119,
+        "macro_f1": 0.6720599776433179,
+        "gesture_accuracy": 0.8606603245663123,
+        "gesture_macro_f1": 0.8512240465995641
+      },
+      "20": {
+        "accuracy": 0.9712537581096049,
+        "balanced_accuracy": 0.7408281352054337,
+        "macro_f1": 0.7750715562983705,
+        "gesture_accuracy": 0.8037649743297205,
+        "gesture_macro_f1": 0.8032174052232302
+      },
+      "23": {
+        "accuracy": 0.9498763396537511,
+        "balanced_accuracy": 0.645041867454658,
+        "macro_f1": 0.6749409516576789,
+        "gesture_accuracy": 0.7919799498746867,
+        "gesture_macro_f1": 0.7852866036506336
+      },
+      "8": {
+        "accuracy": 0.9484576593097125,
+        "balanced_accuracy": 0.6408284376534809,
+        "macro_f1": 0.6932883993429136,
+        "gesture_accuracy": 0.8525963149078727,
+        "gesture_macro_f1": 0.8476038189523265
+      },
+      "15": {
+        "accuracy": 0.9440984651596136,
+        "balanced_accuracy": 0.6887297754968178,
+        "macro_f1": 0.6725251663297015,
+        "gesture_accuracy": 0.7698454981353223,
+        "gesture_macro_f1": 0.7616861188549715
+      },
+      "16": {
+        "accuracy": 0.9432395798034564,
+        "balanced_accuracy": 0.632623822600156,
+        "macro_f1": 0.6531108565029624,
+        "gesture_accuracy": 0.7885821831869511,
+        "gesture_macro_f1": 0.7846729051188595
+      },
+      "27": {
+        "accuracy": 0.9290924047162051,
+        "balanced_accuracy": 0.5363863343415224,
+        "macro_f1": 0.574213870536248,
+        "gesture_accuracy": 0.7477432296890673,
+        "gesture_macro_f1": 0.7256315298048334
+      },
+      "10": {
+        "accuracy": 0.9516618110470302,
+        "balanced_accuracy": 0.6754140220656376,
+        "macro_f1": 0.6961680278242005,
+        "gesture_accuracy": 0.80741127348643,
+        "gesture_macro_f1": 0.8013482480538414
+      },
+      "17": {
+        "accuracy": 0.9407396103565797,
+        "balanced_accuracy": 0.7152982436116806,
+        "macro_f1": 0.676905360004389,
+        "gesture_accuracy": 0.7971491228070176,
+        "gesture_macro_f1": 0.7942414787453429
+      },
+      "18": {
+        "accuracy": 0.9285440087743351,
+        "balanced_accuracy": 0.5653296067543276,
+        "macro_f1": 0.5810579386845647,
+        "gesture_accuracy": 0.7146624472573839,
+        "gesture_macro_f1": 0.7091111106581571
+      },
+      "21": {
+        "accuracy": 0.9577764277035237,
+        "balanced_accuracy": 0.7075349808498668,
+        "macro_f1": 0.7176426619419075,
+        "gesture_accuracy": 0.784564131038312,
+        "gesture_macro_f1": 0.7718352788916713
+      }
+    },
+    "cnn_calibrated_k7": {
+      "6": {
+        "accuracy": 0.9641123882503193,
+        "balanced_accuracy": 0.8181216580715943,
+        "macro_f1": 0.8335475133608231,
+        "gesture_accuracy": 0.883733055265902,
+        "gesture_macro_f1": 0.8790811027296728
+      },
+      "7": {
+        "accuracy": 0.9535486658744734,
+        "balanced_accuracy": 0.6613675140207719,
+        "macro_f1": 0.6829440034953952,
+        "gesture_accuracy": 0.738327904451683,
+        "gesture_macro_f1": 0.7337908504528127
+      },
+      "25": {
+        "accuracy": 0.9433285125073652,
+        "balanced_accuracy": 0.8350412990080441,
+        "macro_f1": 0.76256611657413,
+        "gesture_accuracy": 0.8919878296146044,
+        "gesture_macro_f1": 0.8930648482306008
+      },
+      "26": {
+        "accuracy": 0.9825460368294636,
+        "balanced_accuracy": 0.8515878688790037,
+        "macro_f1": 0.8755783339666598,
+        "gesture_accuracy": 0.9111519607843137,
+        "gesture_macro_f1": 0.9148329841003052
+      },
+      "4": {
+        "accuracy": 0.9415974440894569,
+        "balanced_accuracy": 0.6253567268622732,
+        "macro_f1": 0.6636561591183313,
+        "gesture_accuracy": 0.7678185745140389,
+        "gesture_macro_f1": 0.7793871009915848
+      },
+      "13": {
+        "accuracy": 0.9525087048347508,
+        "balanced_accuracy": 0.696158106179393,
+        "macro_f1": 0.6978598624905118,
+        "gesture_accuracy": 0.838871473354232,
+        "gesture_macro_f1": 0.8225443878033615
+      },
+      "22": {
+        "accuracy": 0.9618137150181585,
+        "balanced_accuracy": 0.743175120100649,
+        "macro_f1": 0.768896226377698,
+        "gesture_accuracy": 0.8613861386138614,
+        "gesture_macro_f1": 0.8565842927006021
+      },
+      "24": {
+        "accuracy": 0.9523513569504869,
+        "balanced_accuracy": 0.7222968744916618,
+        "macro_f1": 0.7074697787535115,
+        "gesture_accuracy": 0.8028541226215645,
+        "gesture_macro_f1": 0.7996813687807307
+      },
+      "1": {
+        "accuracy": 0.952303961196443,
+        "balanced_accuracy": 0.6738138972569366,
+        "macro_f1": 0.6904293428316536,
+        "gesture_accuracy": 0.7573529411764706,
+        "gesture_macro_f1": 0.7554021783943468
+      },
+      "3": {
+        "accuracy": 0.9575588436627877,
+        "balanced_accuracy": 0.7128286900388009,
+        "macro_f1": 0.710794352487424,
+        "gesture_accuracy": 0.8606510565391206,
+        "gesture_macro_f1": 0.8610799213518394
+      },
+      "5": {
+        "accuracy": 0.9304326600353939,
+        "balanced_accuracy": 0.593989255436428,
+        "macro_f1": 0.5943117304798866,
+        "gesture_accuracy": 0.7528089887640449,
+        "gesture_macro_f1": 0.7507540164810182
+      },
+      "9": {
+        "accuracy": 0.9370684776457272,
+        "balanced_accuracy": 0.6043407545021652,
+        "macro_f1": 0.605751797352453,
+        "gesture_accuracy": 0.7583621683967705,
+        "gesture_macro_f1": 0.7545730862822575
+      },
+      "2": {
+        "accuracy": 0.9488422719176727,
+        "balanced_accuracy": 0.6122148966376508,
+        "macro_f1": 0.6235948532245169,
+        "gesture_accuracy": 0.658410138248848,
+        "gesture_macro_f1": 0.6529005990399512
+      },
+      "12": {
+        "accuracy": 0.9489865634251878,
+        "balanced_accuracy": 0.6994074230412233,
+        "macro_f1": 0.7005450983225072,
+        "gesture_accuracy": 0.8886401790710688,
+        "gesture_macro_f1": 0.8809205005507582
+      },
+      "20": {
+        "accuracy": 0.9764755525080436,
+        "balanced_accuracy": 0.79113179386906,
+        "macro_f1": 0.8256469441837877,
+        "gesture_accuracy": 0.8533941814033086,
+        "gesture_macro_f1": 0.8527844701483636
+      },
+      "23": {
+        "accuracy": 0.9527892278098379,
+        "balanced_accuracy": 0.6737521828615634,
+        "macro_f1": 0.7024615111116429,
+        "gesture_accuracy": 0.8275689223057644,
+        "gesture_macro_f1": 0.8267496465618411
+      },
+      "8": {
+        "accuracy": 0.9485231514833977,
+        "balanced_accuracy": 0.6458958588163998,
+        "macro_f1": 0.6874747589247994,
+        "gesture_accuracy": 0.8615298715801228,
+        "gesture_macro_f1": 0.8540958731386131
+      },
+      "15": {
+        "accuracy": 0.9444907566321777,
+        "balanced_accuracy": 0.7059717604233681,
+        "macro_f1": 0.682855560639882,
+        "gesture_accuracy": 0.7858284496537027,
+        "gesture_macro_f1": 0.7787636116363217
+      },
+      "16": {
+        "accuracy": 0.9432960578335028,
+        "balanced_accuracy": 0.6471528359191974,
+        "macro_f1": 0.6652656706855007,
+        "gesture_accuracy": 0.7904642409033877,
+        "gesture_macro_f1": 0.7911475405887333
+      },
+      "27": {
+        "accuracy": 0.9309569509185632,
+        "balanced_accuracy": 0.5604645730021152,
+        "macro_f1": 0.597494293601049,
+        "gesture_accuracy": 0.7878635907723169,
+        "gesture_macro_f1": 0.7720923213695687
+      },
+      "10": {
+        "accuracy": 0.9527914858196088,
+        "balanced_accuracy": 0.6834983904031235,
+        "macro_f1": 0.7049011876745941,
+        "gesture_accuracy": 0.8225469728601252,
+        "gesture_macro_f1": 0.8163176664896883
+      },
+      "17": {
+        "accuracy": 0.9424182308357495,
+        "balanced_accuracy": 0.7189351942725003,
+        "macro_f1": 0.6849671433641871,
+        "gesture_accuracy": 0.8048245614035088,
+        "gesture_macro_f1": 0.802335193448297
+      },
+      "18": {
+        "accuracy": 0.9327666575267343,
+        "balanced_accuracy": 0.6055491666889944,
+        "macro_f1": 0.6190408913989507,
+        "gesture_accuracy": 0.755801687763713,
+        "gesture_macro_f1": 0.7512636966979374
+      },
+      "21": {
+        "accuracy": 0.9581814499797489,
+        "balanced_accuracy": 0.7163011293928252,
+        "macro_f1": 0.7234913598161287,
+        "gesture_accuracy": 0.7945585785674625,
+        "gesture_macro_f1": 0.781596571385965
+      }
+    }
+  }
+}
